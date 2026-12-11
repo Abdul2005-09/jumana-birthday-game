@@ -1,27 +1,26 @@
-# Jumana's Tiny Chaos 🎂
+# A Little Birthday Surprise for Jumana ✿
 
-A playful, mobile-friendly birthday mini-game for Jumana.
+A cute, animated, mobile-friendly birthday surprise page for Jumana's birthday on **19 December 2026**.
 
-## Game
+## What it includes
 
-- Collect 10 snacks before the 25-second timer expires.
-- Avoid silly objects. Three mistakes end the round.
-- Keyboard controls: **← / →** or **A / D**.
-- Mobile controls: drag the basket or use the on-screen arrows.
-- Winning unlocks a friendly birthday message.
-- Built with plain HTML, CSS and JavaScript. No external libraries, assets or build step.
+- A soft lavender, pink and peach colour palette.
+- A CSS gift box that opens when the visitor taps the surprise button.
+- A warm, friendly birthday message revealed after the gift opens.
+- A second hidden birthday note and floating confetti.
+- Responsive layout and reduced-motion support.
+- No photos, external images, libraries, or build tools.
 
 ## Run locally
 
-Open `index.html` in a browser.
+Open `index.html` in any modern browser.
 
 ## Deploy to Vercel
 
-1. Open [Vercel](https://vercel.com/) and sign in with GitHub.
-2. Select **Add New → Project**.
+1. Sign in to [Vercel](https://vercel.com/) with GitHub.
+2. Choose **Add New → Project**.
 3. Import `Abdul2005-09/jumana-birthday-game`.
-4. Keep the Framework Preset as **Other**.
-5. Leave the Build Command and Output Directory empty/default; this is a static HTML site.
-6. Click **Deploy**.
+4. Use the **Other** framework preset.
+5. Leave the build command empty and deploy the project.
 
-Every push to the connected `main` branch will trigger a new deployment.
+The site is a static HTML page. New commits pushed to the connected `main` branch will trigger redeployment.
