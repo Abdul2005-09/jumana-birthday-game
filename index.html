@@ -2,67 +2,194 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#eee5ff">
-<title>Jumana's Tiny Chaos 🎂</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5edff">
+<meta name="description" content="A little birthday surprise made especially for Jumana.">
+<title>For Jumana ✿ A Little Birthday Surprise</title>
 <style>
-:root{--ink:#34264d;--purple:#7755b5;--lav:#eee5ff;--pink:#ffd9e8;--peach:#ffcfb8}
-*{box-sizing:border-box}body{margin:0;min-height:100svh;font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;color:var(--ink);background:radial-gradient(circle at 10% 15%,#fff 0 5%,transparent 30%),linear-gradient(135deg,#f7edff,#ffe9f1 55%,#fff0df);overflow-x:hidden}
-main{width:min(920px,94vw);margin:auto;padding:28px 0 36px;text-align:center}.tag{display:inline-block;background:#fff9;padding:8px 15px;border:1px solid #fff;border-radius:99px;font-size:.8rem;letter-spacing:.12em;font-weight:800}
-h1{font-size:clamp(2.5rem,9vw,5.8rem);line-height:.92;margin:20px 0 12px;letter-spacing:-.07em;color:#634493;text-shadow:3px 4px 0 #fff}
-.sub{font-size:1.05rem;opacity:.8;margin:0 0 20px}.panel{background:#ffffffb9;border:2px solid #fff;border-radius:28px;padding:18px;box-shadow:0 18px 55px #6c4c9220;backdrop-filter:blur(9px)}
-.stats{display:flex;justify-content:space-between;gap:10px;margin:0 auto 12px;max-width:640px}.stat{background:#fff;border-radius:15px;padding:9px 14px;font-weight:800;min-width:100px}.stat span{color:var(--purple)}
-#game{position:relative;width:100%;max-width:640px;height:min(60vh,470px);min-height:330px;margin:auto;border-radius:22px;overflow:hidden;border:2px dashed #cbb4ee;background:linear-gradient(#fdfaff,#fcecf6);touch-action:none}
-#game:before,#game:after{content:"";position:absolute;border-radius:50%;background:#fff9;width:170px;height:170px;top:40px;left:-70px}#game:after{top:auto;left:auto;right:-70px;bottom:10px}
-#player{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);font-size:54px;z-index:3;filter:drop-shadow(0 5px 3px #5e426633);user-select:none}
-.item{position:absolute;top:-55px;font-size:34px;z-index:2;will-change:transform;user-select:none}
-.overlay{position:absolute;inset:0;z-index:5;display:grid;place-content:center;padding:22px;background:#f8eff8dd;backdrop-filter:blur(6px)}
-.overlay h2{font-size:clamp(1.7rem,6vw,2.5rem);margin:0 0 8px}.overlay p{max-width:420px;margin:0 auto 17px;line-height:1.5}
-button{border:0;border-radius:999px;background:#7453ad;color:white;padding:13px 22px;font:800 1rem/1.2 system-ui,sans-serif;cursor:pointer;box-shadow:0 5px 0 #50377e;transition:transform .15s}button:active{transform:translateY(3px);box-shadow:0 2px 0 #50377e}
-.controls{display:flex;justify-content:center;gap:12px;margin-top:14px}.move{width:72px;height:52px;font-size:1.3rem;padding:0;touch-action:none}
-#quip{min-height:26px;margin:13px 0 0;font-weight:800;color:#7755b5}.hint{font-size:.83rem;opacity:.7;margin-top:9px}
-.float{position:fixed;pointer-events:none;animation:float 7s ease-in-out infinite;opacity:.6;font-size:25px}@keyframes float{50%{transform:translateY(-22px) rotate(14deg)}}@keyframes wobble{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
-@media(max-width:520px){main{padding-top:18px}.panel{padding:11px;border-radius:22px}.stat{min-width:0;flex:1;padding:8px 5px;font-size:.9rem}#game{min-height:350px}.sub{font-size:.95rem}}
+:root{
+  --ink:#45345e;--muted:#8d7ba4;--purple:#8762bd;--deep:#69499b;
+  --lav:#eee4ff;--pink:#ffe3ee;--peach:#ffe6d5;--cream:#fffaf7;
+  --white:#fff;--shadow:0 24px 75px rgba(95,66,133,.15);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;min-height:100svh;color:var(--ink);
+  font-family:"Trebuchet MS",ui-rounded,system-ui,-apple-system,sans-serif;
+  background:
+    radial-gradient(ellipse at 12% 12%,rgba(255,255,255,.95) 0 3%,transparent 28%),
+    radial-gradient(ellipse at 90% 20%,rgba(255,218,234,.7),transparent 30%),
+    radial-gradient(ellipse at 10% 90%,rgba(220,204,255,.55),transparent 34%),
+    linear-gradient(135deg,#f6efff 0%,#fff0f4 52%,#fff3e9 100%);
+  overflow-x:hidden;
+}
+button{font:inherit}
+.sky{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.floaty{position:absolute;opacity:.5;animation:drift 9s ease-in-out infinite;filter:drop-shadow(0 5px 8px #bba4d344)}
+.floaty:nth-child(1){top:10%;left:7%;font-size:25px}
+.floaty:nth-child(2){top:23%;right:8%;font-size:20px;animation-delay:-3s}
+.floaty:nth-child(3){bottom:14%;left:11%;font-size:22px;animation-delay:-5s}
+.floaty:nth-child(4){bottom:22%;right:10%;font-size:27px;animation-delay:-2s}
+.floaty:nth-child(5){top:54%;left:3%;font-size:15px;animation-delay:-4s}
+.floaty:nth-child(6){top:68%;right:3%;font-size:17px;animation-delay:-6s}
+@keyframes drift{0%,100%{transform:translateY(0) rotate(-7deg)}50%{transform:translateY(-20px) rotate(9deg)}}
+.page{position:relative;z-index:1;width:min(960px,92vw);margin:auto;padding:25px 0 42px;min-height:100svh;display:flex;flex-direction:column}
+.topbar{display:flex;justify-content:center;align-items:center}
+.date-pill{display:inline-flex;gap:9px;align-items:center;border:1px solid #fff;background:#ffffff92;padding:9px 15px;border-radius:999px;color:#80689f;font-size:.73rem;letter-spacing:.16em;font-weight:900;box-shadow:0 7px 24px #7954a510}
+main{flex:1;display:grid;place-items:center;padding:36px 0}
+.scene{width:min(700px,100%);text-align:center}
+.eyebrow{font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;font-weight:900;color:#a184bd;margin:0 0 14px}
+h1{font-size:clamp(3.2rem,10vw,6.8rem);line-height:.88;letter-spacing:-.075em;margin:0;color:var(--deep);font-weight:1000;text-shadow:0 4px 0 #fff9}
+h1 span{display:block;color:#c17d9f;font-size:.58em;letter-spacing:-.045em;margin-top:13px}
+.lede{max-width:480px;margin:23px auto 0;color:#857394;line-height:1.7;font-size:1rem}
+.gift-stage{height:245px;display:grid;place-items:center;position:relative;margin:17px auto 8px}
+.gift-glow{position:absolute;width:205px;height:205px;border-radius:50%;background:radial-gradient(circle,#fff 0,rgba(255,255,255,.75) 35%,rgba(255,255,255,0) 72%);animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.12);opacity:.75}}
+.gift{position:relative;width:150px;height:125px;transform:translateY(7px);filter:drop-shadow(0 18px 16px #73549b26);animation:bob 3.2s ease-in-out infinite;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.box-body{position:absolute;left:8px;right:8px;bottom:0;height:91px;border-radius:11px 11px 16px 16px;background:linear-gradient(135deg,#caa8ed,#9c78cd);border:3px solid #fff8;overflow:hidden}
+.box-body:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:22px;transform:translateX(-50%);background:#ffe5ee}
+.box-body:after{content:"";position:absolute;left:0;right:0;top:14px;height:5px;background:#ffffff35}
+.box-lid{position:absolute;z-index:2;left:0;right:0;top:22px;height:25px;border-radius:8px;background:linear-gradient(135deg,#e1c8ff,#b38ddb);border:3px solid #fff9;transform-origin:12% 100%;transition:transform .8s cubic-bezier(.2,.8,.2,1),top .8s}
+.box-lid:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:21px;transform:translateX(-50%);background:#ffe5ee}
+.bow{position:absolute;z-index:3;top:0;left:50%;transform:translateX(-50%);width:72px;height:37px;transition:transform .7s,opacity .5s}
+.bow:before,.bow:after{content:"";position:absolute;width:31px;height:24px;border:7px solid #ffdfeb;border-radius:80% 15% 80% 15%;top:2px}
+.bow:before{left:3px;transform:rotate(25deg)}.bow:after{right:3px;transform:scaleX(-1) rotate(25deg)}
+.bow i{position:absolute;width:15px;height:15px;border-radius:50%;background:#ffdfeb;left:50%;top:17px;transform:translateX(-50%)}
+.sparkle{position:absolute;font-size:25px;animation:twinkle 2s ease-in-out infinite}
+.sparkle.s1{top:22px;left:calc(50% - 115px)}.sparkle.s2{top:65px;right:calc(50% - 130px);animation-delay:-.7s}.sparkle.s3{bottom:25px;left:calc(50% - 97px);animation-delay:-1.3s}
+@keyframes twinkle{0%,100%{opacity:.45;scale:.8;rotate:-12deg}50%{opacity:1;scale:1.2;rotate:12deg}}
+.gift-stage.open .gift{animation:none;transform:translateY(28px) scale(.88)}
+.gift-stage.open .box-lid{top:-30px;transform:rotate(-28deg) translate(-35px,-12px)}
+.gift-stage.open .bow{transform:translate(-45px,-45px) rotate(-25deg);opacity:0}
+.gift-stage.open .gift-glow{animation:burst .8s ease-out forwards}
+@keyframes burst{to{transform:scale(1.7);opacity:0}}
+.primary,.secondary{border:0;border-radius:999px;padding:15px 25px;font-weight:900;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+.primary{color:#fff;background:linear-gradient(120deg,#9974ca,#bb82a7);box-shadow:0 8px 0 #8863ad,0 15px 30px #9772ba36}
+.primary:hover{transform:translateY(-3px);box-shadow:0 11px 0 #8863ad,0 20px 32px #9772ba38}
+.primary:active{transform:translateY(5px);box-shadow:0 3px 0 #8863ad}
+button:focus-visible{outline:3px solid #6c4c9a;outline-offset:4px}
+.tap-note{font-size:.78rem;color:#a08eaf;margin:13px 0 0}
+.reveal{display:none;width:min(650px,100%);margin:25px auto 0;opacity:0;transform:translateY(20px) scale(.97)}
+.reveal.show{display:block;animation:revealIn .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes revealIn{to{opacity:1;transform:translateY(0) scale(1)}}
+.letter{position:relative;background:linear-gradient(150deg,#fffefa,#fff8fb);border:1px solid #fff;border-radius:30px;padding:clamp(25px,6vw,48px);box-shadow:var(--shadow);overflow:hidden}
+.letter:before{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:#f1e6ff;top:-100px;right:-65px}
+.letter:after{content:"✿";position:absolute;bottom:7px;right:18px;color:#e6b6c9;font-size:38px;opacity:.65;transform:rotate(-15deg)}
+.stamp{display:inline-grid;place-items:center;width:62px;height:62px;border-radius:22px;background:linear-gradient(145deg,#f0e6ff,#ffe4ed);font-size:30px;margin-bottom:15px;transform:rotate(-7deg)}
+.letter h2{position:relative;font-size:clamp(2rem,6vw,3.35rem);line-height:1.02;letter-spacing:-.055em;color:#7555a0;margin:0 0 17px}
+.letter p{position:relative;color:#786b82;font-size:1rem;line-height:1.85;margin:0 auto 13px;max-width:490px}
+.letter .signoff{font-weight:900;color:#a16f9b;margin-top:21px}
+.surprise-footer{margin-top:23px}
+.secondary{background:#f1e8ff;color:#77569f;border:1px solid #e5d8f7;padding:12px 19px}
+.secondary:hover{background:#eadcff;transform:translateY(-2px)}
+.extra-note{display:none;margin:16px auto 0;padding:16px 18px;border-radius:18px;background:#fff1f5;color:#936a89;line-height:1.6;max-width:420px;animation:revealIn .6s ease both}
+.extra-note.show{display:block}
+.footer{text-align:center;color:#a493b1;font-size:.75rem;letter-spacing:.04em;padding-top:10px}
+.footer b{color:#9b78b5}
+.confetti{position:fixed;top:-20px;z-index:8;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(760deg);opacity:.15}}
+@media(max-width:520px){
+ .page{padding-top:18px}.date-pill{font-size:.65rem}
+ main{padding:28px 0}
+ .gift-stage{height:220px}
+ .gift{scale:.9}
+ .lede{font-size:.94rem;padding:0 8px}
+ .letter{border-radius:24px;padding:28px 21px}
+ .letter p{font-size:.96rem}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
 </style>
 </head>
 <body>
-<div class="float" style="top:8%;left:5%">✨</div><div class="float" style="top:18%;right:7%;animation-delay:1s">🍓</div><div class="float" style="bottom:12%;left:8%;animation-delay:2s">💜</div><div class="float" style="bottom:18%;right:5%;animation-delay:3s">🎈</div>
-<main>
-<div class="tag">A VERY OFFICIAL BIRTHDAY EXPERIMENT</div>
-<h1>JUMANA'S<br>TINY CHAOS</h1>
-<p class="sub">A tiny game. A questionable amount of snacks. Absolutely no life lessons.</p>
-<section class="panel">
-<div class="stats"><div class="stat">🍬 Snacks <span id="score">0</span>/10</div><div class="stat">⏳ Time <span id="time">25</span>s</div><div class="stat">💥 Oops <span id="oops">0</span>/3</div></div>
-<div id="game" aria-label="Catch snacks and avoid silly objects">
-<div id="player">🧺</div>
-<div class="overlay" id="start"><h2>Ready, snack detective?</h2><p>Catch <b>10 snacks</b> before the timer runs out. Avoid the weird stuff. You get 3 mistakes. Go forth and be mildly chaotic.</p><button id="startBtn">LET THE CHAOS BEGIN</button></div>
+<div class="sky" aria-hidden="true">
+  <span class="floaty">✦</span><span class="floaty">♡</span><span class="floaty">✿</span>
+  <span class="floaty">✧</span><span class="floaty">⋆</span><span class="floaty">❀</span>
 </div>
-<div id="quip">Your mission: collect snacks. Your destiny: questionable.</div>
-<div class="controls"><button class="move" id="left" aria-label="Move left">◀</button><button class="move" id="pause">Ⅱ</button><button class="move" id="right" aria-label="Move right">▶</button></div>
-<div class="hint">Use ← → or A / D · On mobile, drag the basket or tap the arrows.</div>
-</section>
-</main>
+<div class="page">
+  <header class="topbar"><div class="date-pill"><span>✿</span> 19 DECEMBER 2026 <span>✿</span></div></header>
+  <main>
+    <section class="scene" aria-labelledby="headline">
+      <p class="eyebrow">psst... there's something for you</p>
+      <h1 id="headline">Hey, Jumana!<span>It's your day ♡</span></h1>
+      <p class="lede">I made a tiny little corner of the internet just to send a little birthday happiness your way. No big speech. Just a surprise. ✨</p>
+      <div class="gift-stage" id="giftStage" aria-hidden="true">
+        <div class="gift-glow"></div>
+        <span class="sparkle s1">✧</span><span class="sparkle s2">✦</span><span class="sparkle s3">✧</span>
+        <div class="gift">
+          <div class="bow"><i></i></div>
+          <div class="box-lid"></div>
+          <div class="box-body"></div>
+        </div>
+      </div>
+      <button class="primary" id="openBtn" type="button">Unwrap your little surprise <span aria-hidden="true">↗</span></button>
+      <p class="tap-note" id="tapNote">A little happiness is waiting inside.</p>
+
+      <section class="reveal" id="reveal" aria-live="polite">
+        <div class="letter">
+          <div class="stamp" aria-hidden="true">🎂</div>
+          <h2>Happy Birthday,<br>Jumana! 💜</h2>
+          <p>Here's to another year of laughs that come out of nowhere, good food, silly moments, and memories worth keeping.</p>
+          <p>Hope today treats you extra kindly, your favourite people make you smile, and all the little things you love find their way to you.</p>
+          <p>Stay wonderfully you. The world could always use more of your kind of sparkle. ✨</p>
+          <p class="signoff">Have the loveliest birthday! ♡</p>
+          <div class="surprise-footer">
+            <button class="secondary" id="extraBtn" type="button">One last tiny thing ✿</button>
+            <div class="extra-note" id="extraNote">Official birthday permission granted: eat the cake, take the pictures, be a little dramatic, and enjoy every second. Today is YOURS. 🍰</div>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+  <footer class="footer">made with a little <b>💜</b> and lots of birthday vibes</footer>
+</div>
 <script>
-(()=>{
-const game=document.querySelector('#game'),player=document.querySelector('#player'),scoreEl=document.querySelector('#score'),timeEl=document.querySelector('#time'),oopsEl=document.querySelector('#oops'),overlay=document.querySelector('#start'),quip=document.querySelector('#quip');
-const good=['🍩','🧁','🍓','🍪','🍬','🍰','🍡'],bad=['🧦','🪠','🪨','🥦','🦆'];
-const quips=['A professional snack acquisition.','The snack economy is thriving.','Jumana would approve. Probably.','That duck looks suspicious.','Elite basket behaviour.','Zero crumbs left behind.','The vibes are immaculate.'];
-let x=.5,score=0,oops=0,time=25,running=false,paused=false,last=0,spawn=0,items=[],raf=0,clock=0;
-function say(t){quip.textContent=t}
-function setX(v){x=Math.max(.07,Math.min(.93,v));player.style.left=(x*100)+'%'}
-function reset(){score=0;oops=0;time=25;items.forEach(i=>i.el.remove());items=[];x=.5;setX(x);scoreEl.textContent=0;oopsEl.textContent=0;timeEl.textContent=25}
-function end(win){running=false;cancelAnimationFrame(raf);clearInterval(clock);overlay.style.display='grid';overlay.innerHTML=win?'<h2>🎉 SNACK LEGEND!</h2><p>You survived the Tiny Chaos and secured the snacks. Your reward is an extremely important birthday message.</p><button id="again">UNLOCK BIRTHDAY MESSAGE</button>':'<h2>THE CHAOS WON 😭</h2><p>The snacks escaped. The broccoli has questions. But birthdays are still excellent.</p><button id="again">TRY AGAIN</button>';document.querySelector('#again').onclick=()=>{if(win)birthday();else start()};}
-function birthday(){overlay.innerHTML='<h2>🎂 HAPPY BIRTHDAY, JUMANA!</h2><p>Hope your day is full of good food, good laughs, zero annoying people, and only the fun kind of chaos. Stay awesome, keep being you, and have a ridiculously good year ahead! 💜✨</p><p><b>— Your friend</b></p><button id="replay">PLAY AGAIN</button>';overlay.style.display='grid';document.querySelector('#replay').onclick=start;say('Birthday wishes successfully delivered.')}
-function start(){reset();overlay.style.display='none';running=true;paused=false;last=performance.now();spawn=0;clock=setInterval(()=>{if(!running||paused)return;time--;timeEl.textContent=time;if(time<=0)end(score>=10)},1000);raf=requestAnimationFrame(loop)}
-function spawnItem(){const isGood=Math.random()>.34,el=document.createElement('div');el.className='item';el.textContent=(isGood?good:bad)[Math.floor(Math.random()*(isGood?good:bad).length)];const obj={el,x:.06+Math.random()*.88,y:-.12,speed:.22+Math.random()*.2,good:isGood};el.style.left=(obj.x*100)+'%';game.appendChild(el);items.push(obj)}
-function loop(now){if(!running)return;const dt=Math.min((now-last)/1000,.04);last=now;if(!paused){spawn+=dt;if(spawn>.62){spawn=0;spawnItem()}const h=game.clientHeight,w=game.clientWidth;items=items.filter(o=>{o.y+=o.speed*dt; o.el.style.top=(o.y*h)+'px';const hit=o.y>.77&&o.y<.93&&Math.abs(o.x-x)<.105;if(hit){o.el.remove();if(o.good){score++;scoreEl.textContent=score;say(quips[Math.floor(Math.random()*quips.length)]);if(score>=10){end(true);return false}}else{oops++;oopsEl.textContent=oops;say('WHY IS THERE A '+o.el.textContent+' IN HERE?!');if(oops>=3){end(false);return false}}return false}if(o.y>1.1){o.el.remove();return false}return true})}raf=requestAnimationFrame(loop)}
-function move(d){setX(x+d)}
-document.querySelector('#startBtn').onclick=start;
-document.querySelector('#left').onpointerdown=e=>{e.preventDefault();move(-.09)};document.querySelector('#right').onpointerdown=e=>{e.preventDefault();move(.09)};
-document.querySelector('#pause').onclick=()=>{if(!running)return;paused=!paused;document.querySelector('#pause').textContent=paused?'▶':'Ⅱ';say(paused?'Chaos temporarily contained.':'Back to snack business.');last=performance.now()};
-document.addEventListener('keydown',e=>{if(['ArrowLeft','a','A'].includes(e.key)){e.preventDefault();move(-.07)}if(['ArrowRight','d','D'].includes(e.key)){e.preventDefault();move(.07)}if(e.key===' '&&running){e.preventDefault();document.querySelector('#pause').click()}});
-let dragging=false;game.addEventListener('pointerdown',e=>{if(e.target.closest('button')||e.target.closest('.overlay'))return;dragging=true;game.setPointerCapture(e.pointerId);drag(e)});game.addEventListener('pointermove',e=>{if(dragging)drag(e)});game.addEventListener('pointerup',()=>dragging=false);game.addEventListener('pointercancel',()=>dragging=false);
-function drag(e){const r=game.getBoundingClientRect();setX((e.clientX-r.left)/r.width)}
+(() => {
+  const openBtn = document.getElementById('openBtn');
+  const giftStage = document.getElementById('giftStage');
+  const reveal = document.getElementById('reveal');
+  const tapNote = document.getElementById('tapNote');
+  const extraBtn = document.getElementById('extraBtn');
+  const extraNote = document.getElementById('extraNote');
+  let opened = false;
+  function celebrate() {
+    const symbols = ['✿','✦','♡','✧','❀','·'];
+    for (let i = 0; i < 44; i++) {
+      const bit = document.createElement('span');
+      bit.className = 'confetti';
+      bit.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      bit.style.left = Math.random() * 100 + 'vw';
+      bit.style.color = ['#a98ad4','#e7a9c1','#e9bd9f','#9272bd'][i % 4];
+      bit.style.fontSize = (12 + Math.random() * 17) + 'px';
+      bit.style.animationDuration = (3.2 + Math.random() * 3) + 's';
+      bit.style.setProperty('--drift', (Math.random() * 180 - 90) + 'px');
+      document.body.appendChild(bit);
+      bit.addEventListener('animationend', () => bit.remove(), { once: true });
+    }
+  }
+  openBtn.addEventListener('click', () => {
+    if (opened) return;
+    opened = true;
+    giftStage.classList.add('open');
+    openBtn.textContent = 'Your surprise is open ✨';
+    openBtn.disabled = true;
+    openBtn.style.opacity = '.65';
+    tapNote.textContent = 'A birthday wish, delivered with extra sparkle...';
+    celebrate();
+    window.setTimeout(() => {
+      reveal.classList.add('show');
+      reveal.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 520);
+  });
+  extraBtn.addEventListener('click', () => {
+    const visible = extraNote.classList.toggle('show');
+    extraBtn.textContent = visible ? 'Aww, that is enough ✿' : 'One last tiny thing ✿';
+    if (visible) celebrate();
+  });
 })();
 </script>
-</body></html>
+</body>
+</html>
